@@ -7,7 +7,12 @@ import * as path from "path";
 import { parse } from "csv-parse/sync";
 
 // Use DIRECT_URL for seeding (not pooled connection)
-const pool = new Pool({ connectionString: process.env.DIRECT_URL });
+const pool = new Pool({
+  connectionString: process.env.DIRECT_URL,
+  max: 5,
+  connectionTimeoutMillis: 60_000,
+  idleTimeoutMillis: 30_000,
+});
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
@@ -719,9 +724,12 @@ async function main() {
     }
   });
 
-  const colleges = await Promise.all(
-    collegesToCreate.map((data : any) => prisma.college.create({ data }))
-  );
+  // Create sequentially: a burst of parallel inserts over a remote,
+  // high-latency database link can exhaust the pool and time out.
+  const colleges: Awaited<ReturnType<typeof prisma.college.create>>[] = [];
+  for (const data of collegesToCreate) {
+    colleges.push(await prisma.college.create({ data }));
+  }
 
   // Fetch colleges from DB just to be absolutely sure we have the committed IDs
   const dbColleges = await prisma.college.findMany();

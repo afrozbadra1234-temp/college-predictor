@@ -1,32 +1,37 @@
-# Vercel Ignore File
-# This file tells Vercel which files to ignore during deployment
+# Vercel Ignore File — files never uploaded to the build
 
-# Don't ignore generated Prisma client - it's generated during build
-# !app/generated/
+# Local environment / secrets (project env vars are set in the Vercel dashboard)
+.env
+.env.*
+!.env.example
 
-# Ignore development files
-.env.local
-.env.development
-.env.test
+# Local-only launcher and tooling
+start-local.sh
+.agents/
+skills-lock.json
 
-# Ignore logs
+# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Ignore OS files
+# OS files
 .DS_Store
 Thumbs.db
 
-# Ignore IDE files
+# IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# Ignore test files
+# Test / coverage
 coverage/
 .nyc_output/
 
+# Local build artifacts (Vercel rebuilds)
+.next/
+node_modules/
+tsconfig.tsbuildinfo
