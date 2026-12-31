@@ -726,8 +726,11 @@ async function main() {
 
   // Create sequentially: a burst of parallel inserts over a remote,
   // high-latency database link can exhaust the pool and time out.
+  // The two seed-data shapes (rich profile vs. fallback) form a union that
+  // Prisma's create input does not accept directly; the original code used
+  // an explicit `any` at this boundary as well.
   const colleges: Awaited<ReturnType<typeof prisma.college.create>>[] = [];
-  for (const data of collegesToCreate) {
+  for (const data of collegesToCreate as any[]) {
     colleges.push(await prisma.college.create({ data }));
   }
 
