@@ -110,9 +110,11 @@ cd college-predictor
 - Node.js 20+
 - PostgreSQL 14+ (local or hosted: Neon, Supabase, Railway, …)
 
-### 1. Install dependencies
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/afrozbadra1234-temp/college-predictor.git
+cd college-predictor
 npm install
 ```
 
