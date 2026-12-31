@@ -8,6 +8,8 @@ A college discovery and JEE Advanced rank predictor built with Next.js. Browse 2
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791?logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)
 
+**🚀 Live Demo:** [https://college-predictor-sepia.vercel.app](https://college-predictor-sepia.vercel.app)
+
 ---
 
 ## Homepage
